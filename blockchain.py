@@ -25,7 +25,7 @@ class Block:
     
 class Blockchain:
     def __init__(self, difficulty=1):
-        self.difficulty = difficulty  # عدد الأصفار المطلوب في بداية الهاش
+        self.difficulty = difficulty  
         self.chain = []
         self.create_genesis_block()
 
@@ -48,12 +48,12 @@ class Blockchain:
         return self.chain[-1]
 
     def proof_of_work(self, block):
-         prefix_str = "0" * self.difficulty  # مثال: "00" لو difficulty = 2
+         prefix_str = "0" * self.difficulty  
          while True:
             hash_result = block.compute_hash()
-            # شرط الصعوبة: الهاش لازم يبدأ بـ prefix
+            
             if hash_result.startswith(prefix_str):
-                block.hash = hash_result  # نخزن الهاش اللي حقق الشرط
+                block.hash = hash_result  #
                 return block
             else:
                 block.nonce += 1 
@@ -65,7 +65,7 @@ class Blockchain:
             data=data,
             previous_hash=self.last_block.hash
         )
-        mined_block = self.proof_of_work(new_block)  # تعدين
+        mined_block = self.proof_of_work(new_block)  
         self.chain.append(mined_block)
 
     def is_chain_valid(self):
@@ -75,17 +75,17 @@ class Blockchain:
             current = self.chain[i]
             previous = self.chain[i-1]
 
-            # 1) previous_hash لازم يساوي hash البلوك اللي قبله
+            
             if current.previous_hash != previous.hash:
                 print("❌ Previous hash mismatch at block", i)
                 return False
 
-            # 2) صعوبة التعدين
+            
             if not current.hash.startswith(prefix_str):
                 print("❌ Difficulty rule broken at block", i)
                 return False
 
-            # 3) إعادة حساب الهاش
+            
             if current.compute_hash() != current.hash:
                 print("❌ Hash recomputation mismatch at block", i)
                 return False
@@ -103,10 +103,10 @@ def print_chain(blockchain):
           print(f"Hash: {block.hash}")
 
 if __name__ == "__main__":
-    # نختار صعوبة 2 (يعني الهاش يبدأ بـ "00")
+    
     my_blockchain = Blockchain(difficulty=2)
 
-    # نضيف بعض البلوكات
+    
     my_blockchain.add_block("First block data")
     my_blockchain.add_block("Second block data")
     my_blockchain.add_block("Third block data")
@@ -116,7 +116,7 @@ if __name__ == "__main__":
 
     print("\nIs chain valid?", my_blockchain.is_chain_valid())
 
-    # 🔴 تمثيل التلاعب (tampering)
+    
     my_blockchain.chain[1].data = "Tampered data"
     print("\nAfter tampering...")
     print("Is chain valid?", my_blockchain.is_chain_valid())
